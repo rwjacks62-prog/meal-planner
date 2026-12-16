@@ -321,6 +321,9 @@
   function weekDates() { var s = S.doc.week.start; return [0, 1, 2, 3, 4, 5, 6].map(function (i) { return addDays(s, i); }); }
   function mealOn(date) { var i = weekDates().indexOf(date); return i < 0 ? null : MEAL[S.doc.week.days[i]]; }
 
+  // Load the page again, skipping any copy the phone has saved.
+  function hardReload() { location.replace(location.pathname + "?r=" + Date.now()); }
+
   function render() {
     S.dirty = false;
     document.querySelectorAll(".tab").forEach(function (b) {
@@ -330,6 +333,12 @@
     var main = $("main");
     main.textContent = "";
     if (!S.doc) { main.appendChild(h("p", { class: "lede", text: "Loading your plan…" })); return; }
+    // The plan names a dinner this copy of the page doesn't know: the phone has old files saved. Reload once.
+    var unknown = S.doc.week.days.some(function (id) { return id && !MEAL[id]; });
+    try {
+      if (unknown && !sessionStorage.getItem("mp_reload")) { sessionStorage.setItem("mp_reload", "1"); hardReload(); return; }
+      if (!unknown) sessionStorage.removeItem("mp_reload");
+    } catch (e) {}
     if (S.tab === "tonight") viewTonight(main);
     if (S.tab === "week") viewWeek(main);
     if (S.tab === "shop") viewShop(main);
@@ -359,6 +368,13 @@
       h("div", { class: "day", text: (isToday ? "Tonight, " : "") + fullDate(date) }),
       h("button", { type: "button", "aria-label": "Next day", disabled: i === 6, onclick: function () { S.viewDate = dates[i + 1]; render(); } }, (i < 6 ? fmt(dates[i + 1], { weekday: "short" }) : "") + " ›")
     ));
+    if (!meal) {
+      main.appendChild(h("div", { class: "card" },
+        h("p", { style: "margin-top:0", text: "This phone has an older copy of the recipes, so it can't show this dinner yet." }),
+        h("button", { class: "btn glow", type: "button", text: "Refresh the page", onclick: hardReload })
+      ));
+      return;
+    }
     main.appendChild(h("div", { class: "meal-name", text: meal.name }));
     if (meal.treat) main.appendChild(h("span", { class: "tag", text: "Treat night" }));
     if (meal.source === "new") main.appendChild(h("span", { class: "tag", text: "New idea" }));
@@ -431,7 +447,7 @@
     main.appendChild(ul);
     main.appendChild(h("h2", { text: "Next week" }));
     main.appendChild(h("button", { class: "btn quiet", type: "button", text: "Plan next week", onclick: confirmNewWeek }));
-    main.appendChild(h("p", { class: "note", text: "This suggests 7 dinners for the following Friday to Thursday. You can swap any of them." }));
+    main.appendChild(h("p", { class: "note", text: "This suggests 7 dinners for " + weekRange(addDays(S.doc.week.start, 7)) + ". You can swap any of them." }));
   }
 
   function swapSheet(i) {
@@ -494,7 +510,9 @@
     "thai-chicken": "Thai curry", "tagine": "Tagine", "hunters": "Hunter's chicken", "burgers": "Burgers",
     "steak": "Steak", "ribs": "Ribs", "curry-night": "Curry night", "pesto-salmon": "Salmon",
     "cod-chorizo": "Cod and chorizo", "halloumi-chicken": "Halloumi traybake", "meatball-bake": "Meatball bake",
-    "sausage-traybake": "Sausage traybake"
+    "sausage-traybake": "Sausage traybake", "thigh-veg-traybake": "Chicken traybake", "bb-butter-chicken": "Bom Bahia curry",
+    "lamb-courgette-bake": "Lamb bake", "fajita-lettuce": "Fajita lettuce cups", "salmon-asparagus": "Salmon",
+    "ribs-beans": "Ribs", "roast-chicken-breast": "Roast chicken"
   };
   function shortName(n) {
     var m = MEALS.filter(function (x) { return x.name === n; })[0];
