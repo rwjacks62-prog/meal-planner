@@ -29,6 +29,8 @@ window.PRODUCTS = {
   sausages:    { name: "Chicken sausages", pack: "pack of 6 to 8", aisle: "Meat & fish", isNew: true },
   salmon:      { name: "Salmon fillets", pack: "pack of 2", aisle: "Meat & fish", isNew: true },
   cod:         { name: "Cod fillets", pack: "pack of 2", aisle: "Meat & fish", isNew: true },
+  lambmince:   { name: "ASDA Lamb Mince 20% Fat", pack: "500g", aisle: "Meat & fish" },
+  breast:      { name: "ASDA British Chicken Breast Fillets", pack: "1kg", aisle: "Meat & fish" },
 
   peppers:     { name: "ASDA Sweet Peppers", pack: "3 pack", aisle: "Fruit & veg" },
   onions:      { name: "ASDA Brown Onions", pack: "3 pack", aisle: "Fruit & veg" },
@@ -40,10 +42,14 @@ window.PRODUCTS = {
   cherrytom:   { name: "Cherry tomatoes", pack: "punnet", aisle: "Fruit & veg", isNew: true },
   greenbeans:  { name: "Fine green beans", pack: "pack", aisle: "Fruit & veg", isNew: true },
   caulirice:   { name: "Cauliflower rice (microwave)", pack: "pack for 2", aisle: "Fruit & veg", isNew: true },
+  asparagus:   { name: "Asparagus", pack: "pack", aisle: "Fruit & veg", isNew: true },
+  lemon:       { name: "Lemons", pack: "small pack", aisle: "Fruit & veg", isNew: true },
 
   spinach:     { name: "ASDA Baby Spinach", pack: "180g", aisle: "Salad" },
   salad:       { name: "ASDA Baby Leaf Salad", pack: "180g", aisle: "Salad" },
   slaw:        { name: "Coleslaw (lighter)", pack: "tub", aisle: "Salad", isNew: true },
+  cucumber:    { name: "Cucumber", pack: "1", aisle: "Salad", isNew: true },
+  lettuce:     { name: "Little Gem lettuce", pack: "pack of 2", aisle: "Salad", isNew: true },
 
   cheddar:     { name: "ASDA British Mature Cheddar", pack: "400g", aisle: "Fridge" },
   mozzarella:  { name: "ASDA Grated Mozzarella", pack: "250g", aisle: "Fridge" },
@@ -294,6 +300,93 @@ window.MEALS = [
     ],
     serve: "Check the sausages are cooked through.",
     items: [["sausages", 1], ["courgettes", 0.5], ["peppers", 0.34], ["onions", 0.34], ["cherrytom", 0.5], ["oil"], ["saltpep"], ["foil"]]
+  },
+  {
+    id: "thigh-veg-traybake", name: "Chicken thighs with peppers, onion and courgette", source: "orders", protein: "chicken",
+    fan: 200, mins: 30,
+    prep: [
+      "Put the oven on to 200°C fan. Line a large tray with foil.",
+      "Cut 2 peppers, 1 onion and 1 courgette into big chunks and spread them on the tray.",
+      "Add the chicken thighs. Drizzle over 1 tbsp oil, add 1 tsp Easy Garlic, salt and pepper, and mix with your hands.",
+      "Put the tray in the oven and start the timer."
+    ],
+    serve: "Check the chicken is cooked through, with no pink in the middle.",
+    items: [["thighs", 0.7], ["peppers", 0.67], ["onions", 0.34], ["courgettes", 0.5], ["garlic"], ["oil"], ["saltpep"], ["foil"]]
+  },
+  {
+    id: "bb-butter-chicken", name: "Bom Bahia tandoori butter chicken with cauliflower rice and cucumber salad", source: "orders", protein: "chicken",
+    fan: 180, mins: 30, checkPack: true,
+    prep: [
+      "Put the oven on to the temperature on the packs (usually about 180°C fan).",
+      "Take the sleeves off, pierce the film and put both curries on a tray.",
+      "Put the tray in the oven and start the timer.",
+      "While it cooks, slice half the cucumber and season it with salt, pepper and a squeeze of lemon."
+    ],
+    serve: "Stir the curries. Microwave the cauliflower rice (about 3 minutes, check the pack) and serve with the cucumber salad.",
+    items: [["bbCurry", 2], ["caulirice", 1], ["cucumber", 0.5], ["lemon", 0.25], ["saltpep"]]
+  },
+  {
+    id: "lamb-courgette-bake", name: "Lamb mince and courgette bake with tomato and mozzarella", source: "orders", protein: "lamb",
+    fan: 190, mins: 35,
+    stage: { minsLeft: 10, text: "Stir the bake, then scatter the mozzarella on top." },
+    prep: [
+      "Put the oven on to 190°C fan.",
+      "Crumble the lamb mince into a deep oven dish, breaking it into small pieces.",
+      "Slice 1 courgette and add it with 1 tin of chopped tomatoes, 1 tsp Easy Garlic, salt and pepper. Stir well.",
+      "Put the dish in the oven and start the timer. When it beeps with 10 minutes left, stir it and scatter the mozzarella on top."
+    ],
+    serve: "Check the lamb is cooked through, with no pink left. Spoon off any extra fat before serving.",
+    items: [["lambmince", 1], ["courgettes", 0.5], ["chopTom", 0.25], ["mozzarella", 0.5], ["garlic"], ["saltpep"]]
+  },
+  {
+    id: "fajita-lettuce", name: "Chicken fajitas in lettuce cups with guacamole and soured cream", source: "orders", protein: "chicken",
+    fan: 200, mins: 25,
+    prep: [
+      "Put the oven on to 200°C fan. Line a large tray with foil.",
+      "Slice 2 peppers and 1 onion into strips and spread them on the tray.",
+      "Lay the chicken thighs on top. Sprinkle over the Maggi Mexican mix and 1 tbsp oil and mix with your hands.",
+      "Put the tray in the oven and start the timer. Separate the lettuce leaves while you wait."
+    ],
+    serve: "Slice the chicken. Spoon it into the lettuce cups with the peppers and onion, then top with guacamole and soured cream.",
+    items: [["thighs", 0.7], ["mexmix", 1], ["peppers", 0.67], ["onions", 0.34], ["lettuce", 1], ["guac", 0.5], ["sourcream", 0.5], ["oil"], ["foil"]]
+  },
+  {
+    id: "salmon-asparagus", name: "Salmon with asparagus and lemon", source: "new", protein: "fish",
+    fan: 190, mins: 20,
+    prep: [
+      "Put the oven on to 190°C fan. Line a tray with foil.",
+      "Snap the woody ends off the asparagus and spread it on the tray with a drizzle of oil, salt and pepper.",
+      "Put the 2 salmon fillets on top. Thinly slice half a lemon and lay the slices over the salmon.",
+      "Put the tray in the oven and start the timer."
+    ],
+    serve: "The salmon is done when it flakes easily. Squeeze the other half of the lemon over before serving.",
+    items: [["salmon", 1], ["asparagus", 1], ["lemon", 0.5], ["oil"], ["saltpep"], ["foil"]]
+  },
+  {
+    id: "ribs-beans", name: "BBQ pork mini ribs with green beans and coleslaw", source: "orders", protein: "pork",
+    fan: 180, mins: 30, checkPack: true,
+    stage: { minsLeft: 15, text: "Put the green beans in the oven now." },
+    prep: [
+      "Put the oven on to 180°C fan, or the temperature on the pack.",
+      "Put the ribs in a foil-lined tray, as the pack says.",
+      "Put the green beans on a small tray with a drizzle of oil, salt and pepper, ready to go in.",
+      "Put the ribs in the oven and start the timer. When it beeps with 15 minutes left, add the green beans."
+    ],
+    serve: "Serve with the coleslaw.",
+    items: [["ribs", 1], ["greenbeans", 1], ["slaw", 1], ["oil"], ["saltpep"], ["foil"]]
+  },
+  {
+    id: "roast-chicken-breast", name: "Roast chicken breast with broccoli and green beans", source: "orders", protein: "chicken",
+    fan: 200, mins: 25,
+    stage: { minsLeft: 15, text: "Add the broccoli and green beans to the tray now." },
+    prep: [
+      "Put the oven on to 200°C fan. Line a large tray with foil.",
+      "Put 2 chicken breasts on the tray and rub them with 1 tbsp oil, salt and pepper.",
+      "Cut the broccoli into florets and put them in a bowl with the green beans, a drizzle of oil, salt and pepper, ready to go in.",
+      "Put the chicken in the oven and start the timer. When it beeps with 15 minutes left, add the broccoli and beans to the tray."
+    ],
+    serve: "Check the chicken is cooked through, with no pink in the middle. Rest it for 5 minutes, then slice.",
+    items: [["breast", 0.4], ["broccoli", 1], ["greenbeans", 0.5], ["oil"], ["saltpep"], ["foil"]]
   }
 ];
 
