@@ -7,7 +7,7 @@
   var DATA = { owner: "rwjacks62-prog", repo: "meal-planner-data", path: "plan.json", branch: "main" };
   var API = "https://api.github.com/repos/" + DATA.owner + "/" + DATA.repo;
   var POLL_MS = 15000;
-  var K = { token: "mp_key", cache: "mp_cache", timer: "mp_timer", demo: "mp_demo" };
+  var K = { token: "mp_key", cache: "mp_cache", timer: "mp_timer", demo: "mp_demo", who: "mp_who" };
 
   var MEALS = window.MEALS, PRODUCTS = window.PRODUCTS, AISLES = window.AISLES, REGULARS = window.REGULARS;
   var MEAL = {};
@@ -79,7 +79,7 @@
     return [treat.id].concat(days); // Friday is curry night
   }
   function newDoc(start, prev) {
-    return { version: 1, week: { start: start, days: suggestWeek(prev) }, ticks: {}, extras: [], updatedAt: new Date().toISOString() };
+    return { version: 1, week: { start: start, days: suggestWeek(prev) }, ticks: {}, extras: [], notes: [], updatedAt: new Date().toISOString() };
   }
 
   // ---------- state ----------
@@ -166,6 +166,8 @@
     else if (op.t === "addx") { if (!d.extras.some(function (x) { return x.id === op.x.id; })) d.extras.push(op.x); }
     else if (op.t === "tickx") { d.extras.forEach(function (x) { if (x.id === op.id) x.done = op.v; }); }
     else if (op.t === "delx") { d.extras = d.extras.filter(function (x) { return x.id !== op.id; }); }
+    else if (op.t === "addnote") { d.notes = d.notes || []; if (!d.notes.some(function (x) { return x.id === op.n.id; })) d.notes.push(op.n); }
+    else if (op.t === "delnote") { d.notes = (d.notes || []).filter(function (x) { return x.id !== op.id; }); }
     else if (op.t === "newweek") { if (d.week.start === op.from) { d.week = op.week; d.ticks = {}; d.extras = []; } }
   }
   function act(op) {
@@ -375,6 +377,11 @@
       ));
       return;
     }
+    var notes = mealNotes(meal.id);
+    var tomorrow = isToday && i < 6 ? mealOn(dates[i + 1]) : null;
+    if (tomorrow && tomorrow.before) {
+      main.appendChild(h("p", { class: "banner", text: "For tomorrow (" + tomorrow.name + "): " + tomorrow.before }));
+    }
     main.appendChild(h("div", { class: "meal-name", text: meal.name }));
     if (meal.treat) main.appendChild(h("span", { class: "tag", text: "Treat night" }));
     if (meal.source === "new") main.appendChild(h("span", { class: "tag", text: "New idea" }));
@@ -417,12 +424,57 @@
     main.appendChild(h("h2", { text: "Prep (10 minutes)" }));
     main.appendChild(h("ol", { class: "steps" }, meal.prep.map(function (s) { return h("li", { text: s }); })));
     main.appendChild(h("p", { class: "serve", text: meal.serve }));
+    var waiting = notes.filter(function (n) { return !n.done; });
+    if (waiting.length) {
+      main.appendChild(h("div", { class: "banner" }, h("strong", { text: "Feedback waiting to go into this recipe" }), noteList(waiting)));
+    }
 
     main.appendChild(h("h2", { text: "You'll need" }));
     main.appendChild(h("div", { class: "card" }, h("ul", { class: "ing" }, meal.items.map(function (it) {
       var p = PRODUCTS[it[0]];
       return h("li", null, h("span", { text: p.name }), p.staple ? h("span", { class: "amt", text: "cupboard" }) : h("span", { class: "amt", text: amount(it[1], p) }));
     }))));
+
+    main.appendChild(h("button", { class: "btn glow", type: "button", style: "margin-top:18px", text: "Feedback on this meal", onclick: function () { feedbackSheet(meal); } }));
+    var past = notes.filter(function (n) { return n.done; });
+    if (past.length) {
+      main.appendChild(h("h2", { text: "Already added to the recipe" }));
+      main.appendChild(h("div", { class: "card" }, noteList(past)));
+    }
+  }
+
+  // ---------- feedback ----------
+  function mealNotes(id) { return (S.doc.notes || []).filter(function (n) { return n.meal === id; }); }
+  function noteList(list) {
+    return h("ul", { class: "notes" }, list.map(function (n) {
+      return h("li", null,
+        h("span", null, h("span", { class: "who", text: n.who + ", " + fmt(n.at.slice(0, 10), { day: "numeric", month: "short" }) }), h("span", { text: n.text })),
+        n.done ? null : h("button", { class: "x", type: "button", "aria-label": "Remove this feedback", text: "×", onclick: function () { act({ t: "delnote", id: n.id }); } })
+      );
+    }));
+  }
+  function feedbackSheet(meal) {
+    openSheet(function (w) {
+      var who = load(K.who);
+      w.appendChild(h("h3", { text: "Feedback" }));
+      w.appendChild(h("p", { class: "lede", text: meal.name }));
+      var nameBox = h("input", { type: "text", class: "fbinput", placeholder: "Your first name", "aria-label": "Your first name", autocomplete: "off", maxlength: "20" });
+      var box = h("textarea", { class: "fbinput", rows: "5", maxlength: "500", placeholder: "e.g. We used frozen mince. A small bread roll on the side would be good.", "aria-label": "Your feedback" });
+      var err = h("p", { class: "err hidden", role: "alert" });
+      if (!who) { w.appendChild(h("p", { class: "note", text: "Who is this from? Your name is saved on this phone." })); w.appendChild(nameBox); }
+      w.appendChild(box); w.appendChild(err);
+      w.appendChild(h("button", { class: "btn glow", type: "button", text: "Save feedback", onclick: function () {
+        var name = who || nameBox.value.trim().slice(0, 20), text = box.value.trim();
+        if (!name) { err.textContent = "Add your name first."; err.classList.remove("hidden"); return; }
+        if (!text) { err.textContent = "Type your feedback first."; err.classList.remove("hidden"); return; }
+        store(K.who, name);
+        closeSheet();
+        act({ t: "addnote", n: { id: uid(), meal: meal.id, who: name, text: text.slice(0, 500), at: new Date().toISOString(), done: false } });
+        toast("Feedback saved");
+      } }));
+      w.appendChild(h("button", { class: "btn quiet", type: "button", text: "Cancel", onclick: closeSheet }));
+      setTimeout(function () { (who ? box : nameBox).focus(); }, 50);
+    });
   }
   function amount(use, p) {
     if (use >= 1) return use === 1 ? "1 pack" : use + " packs";
@@ -456,6 +508,7 @@
       w.appendChild(h("h3", { text: fullDate(date) }));
       w.appendChild(h("p", { class: "lede", text: "Now: " + (MEAL[current] ? MEAL[current].name : "nothing") }));
       w.appendChild(h("button", { class: "btn quiet", type: "button", text: "See the recipe", onclick: function () { closeSheet(); S.tab = "tonight"; S.viewDate = date; render(); window.scrollTo(0, 0); } }));
+      if (MEAL[current]) w.appendChild(h("button", { class: "btn quiet", type: "button", text: "Feedback on this meal", onclick: function () { feedbackSheet(MEAL[current]); } }));
       [["orders", "From your orders"], ["new", "New ideas"]].forEach(function (g) {
         w.appendChild(h("h2", { text: g[1] }));
         MEALS.filter(function (m) { return m.source === g[0]; }).forEach(function (m) {

@@ -29,7 +29,8 @@ window.PRODUCTS = {
   sausages:    { name: "Chicken sausages", pack: "pack of 6 to 8", aisle: "Meat & fish", isNew: true },
   salmon:      { name: "Salmon fillets", pack: "pack of 2", aisle: "Meat & fish", isNew: true },
   cod:         { name: "Cod fillets", pack: "pack of 2", aisle: "Meat & fish", isNew: true },
-  lambmince:   { name: "ASDA Lamb Mince 20% Fat", pack: "500g", aisle: "Meat & fish" },
+  lambmince:   { name: "Frozen lamb mince", pack: "500g", aisle: "Frozen", isNew: true },
+  rolls:       { name: "Small bread rolls", pack: "pack of 4 to 6", aisle: "Bakery", isNew: true },
   breast:      { name: "ASDA British Chicken Breast Fillets", pack: "1kg", aisle: "Meat & fish" },
 
   peppers:     { name: "ASDA Sweet Peppers", pack: "3 pack", aisle: "Fruit & veg" },
@@ -85,6 +86,7 @@ window.PRODUCTS = {
 // fan: oven temperature in °C for a fan oven. mins: oven time.
 // checkPack: shop-bought item, so follow the pack if it differs.
 // stage: optional reminder during cooking (minutes left on the timer).
+// before: optional reminder shown the evening before (e.g. defrosting).
 window.MEALS = [
   {
     id: "bbq-chicken", name: "BBQ chicken thighs and broccoli", source: "orders", protein: "chicken",
@@ -329,14 +331,16 @@ window.MEALS = [
     id: "lamb-courgette-bake", name: "Lamb mince and courgette bake with tomato and mozzarella", source: "orders", protein: "lamb",
     fan: 190, mins: 35,
     stage: { minsLeft: 10, text: "Stir the bake, then scatter the mozzarella on top." },
+    before: "Move the frozen lamb mince from the freezer to the bottom shelf of the fridge, on a plate, so it is fully thawed for tomorrow's dinner. Use it within 24 hours of thawing.",
     prep: [
+      "Check the lamb mince has fully thawed in the fridge: soft all the way through, with no ice. If it is still icy, defrost it in the microwave on the defrost setting and cook it straight away.",
       "Put the oven on to 190°C fan.",
       "Crumble the lamb mince into a deep oven dish, breaking it into small pieces.",
       "Slice 1 courgette and add it with 1 tin of chopped tomatoes, 1 tsp Easy Garlic, salt and pepper. Stir well.",
       "Put the dish in the oven and start the timer. When it beeps with 10 minutes left, stir it and scatter the mozzarella on top."
     ],
-    serve: "Check the lamb is cooked through, with no pink left. Spoon off any extra fat before serving.",
-    items: [["lambmince", 1], ["courgettes", 0.5], ["chopTom", 0.25], ["mozzarella", 0.5], ["garlic"], ["saltpep"]]
+    serve: "Check the lamb is cooked through, with no pink left. Spoon off any extra fat and liquid before serving, with a small bread roll each on the side.",
+    items: [["lambmince", 1], ["courgettes", 0.5], ["chopTom", 0.25], ["mozzarella", 0.5], ["rolls", 0.34], ["garlic"], ["saltpep"]]
   },
   {
     id: "fajita-lettuce", name: "Chicken fajitas in lettuce cups with guacamole and soured cream", source: "orders", protein: "chicken",

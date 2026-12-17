@@ -250,6 +250,18 @@ h2 { font-size: 21px; margin: 22px 0 10px; font-weight: 750; font-variation-sett
 }
 .chip[disabled] { opacity: 0.4; }
 
+/* Feedback */
+.fbinput {
+  width: 100%; border-radius: var(--radius-md); border: 1px solid var(--line);
+  background: var(--surface); padding: 12px 14px; font-size: 17px; margin: 0 0 12px; min-height: 56px;
+}
+textarea.fbinput { resize: vertical; line-height: 1.4; }
+.notes { list-style: none; margin: 8px 0 0; padding: 0; }
+.notes li { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; }
+.notes li > span { flex: 1; }
+.notes .who { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+.notes .x { border: 0; background: none; width: 44px; min-height: 44px; font-size: 24px; color: var(--muted); }
+
 /* Sheet */
 .scrim { position: fixed; inset: 0; background: rgba(5, 15, 20, 0.45); z-index: 20; }
 .sheet {
@@ -335,7 +347,7 @@ h2 { font-size: 21px; margin: 22px 0 10px; font-weight: 750; font-variation-sett
   </div>
 </nav>
 
-<script src="meals.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="meals.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
