@@ -18,6 +18,9 @@ window.AISLES = [
 ];
 
 // isNew: not in your past Asda orders, so the pack size is a guide only.
+// Asda button on the shopping list:
+//   asda: "1234567" (optional) the Asda product number (end of the product link) opens that exact product.
+//   q: what to search Asda for. Without q it searches the name, plus the pack size when it's a weight.
 window.PRODUCTS = {
   thighs:      { name: "ASDA British Boneless Chicken Thigh Fillets", pack: "650g", aisle: "Meat & fish" },
   hunters:     { name: "ASDA Simple to Cook Hunter's Chicken Breast Fillets", pack: "430g", aisle: "Meat & fish" },
@@ -25,62 +28,62 @@ window.PRODUCTS = {
   burgers:     { name: "Exceptional by ASDA 2 Aberdeen Angus Beef Steak Burgers", pack: "340g", aisle: "Meat & fish" },
   steaks:      { name: "Bistro by ASDA 2 Rump Steaks with Wild Garlic & Parsley Butter", pack: "422g", aisle: "Meat & fish" },
   chorizo:     { name: "ASDA Simply Add Diced Chorizo", pack: "130g", aisle: "Meat & fish" },
-  meatballs:   { name: "Beef meatballs", pack: "pack of about 12", aisle: "Meat & fish", isNew: true },
-  sausages:    { name: "Chicken sausages", pack: "pack of 6 to 8", aisle: "Meat & fish", isNew: true },
-  salmon:      { name: "Salmon fillets", pack: "pack of 2", aisle: "Meat & fish", isNew: true },
-  cod:         { name: "Cod fillets", pack: "pack of 2", aisle: "Meat & fish", isNew: true },
-  lambmince:   { name: "Frozen lamb mince", pack: "500g", aisle: "Frozen", isNew: true },
-  rolls:       { name: "Small bread rolls", pack: "pack of 4 to 6", aisle: "Bakery", isNew: true },
+  meatballs:   { name: "Beef meatballs", pack: "pack of about 12", aisle: "Meat & fish", isNew: true, q: "beef meatballs" },
+  sausages:    { name: "Chicken sausages", pack: "pack of 6 to 8", aisle: "Meat & fish", isNew: true, q: "chicken sausages" },
+  salmon:      { name: "Salmon fillets", pack: "pack of 2", aisle: "Meat & fish", isNew: true, q: "salmon fillets" },
+  cod:         { name: "Cod fillets", pack: "pack of 2", aisle: "Meat & fish", isNew: true, q: "cod fillets" },
+  lambmince:   { name: "Frozen lamb mince", pack: "500g", aisle: "Frozen", isNew: true, q: "frozen lamb mince" },
+  rolls:       { name: "Small bread rolls", pack: "pack of 4 to 6", aisle: "Bakery", isNew: true, q: "bread rolls" },
   breast:      { name: "ASDA British Chicken Breast Fillets", pack: "1kg", aisle: "Meat & fish" },
 
   peppers:     { name: "ASDA Sweet Peppers", pack: "3 pack", aisle: "Fruit & veg" },
-  onions:      { name: "ASDA Brown Onions", pack: "3 pack", aisle: "Fruit & veg" },
+  onions:      { name: "ASDA Brown Onions", pack: "3 pack", aisle: "Fruit & veg", q: "ASDA 3 Brown Onions" },
   broccoli:    { name: "ASDA Broccoli", pack: "360g", aisle: "Fruit & veg" },
   sugarsnaps:  { name: "ASDA Sugarsnap Peas", pack: "160g", aisle: "Fruit & veg" },
   sweetpot:    { name: "ASDA Sweet Potatoes", pack: "1kg", aisle: "Fruit & veg" },
   mushrooms:   { name: "ASDA White Mushrooms", pack: "400g", aisle: "Fruit & veg" },
-  courgettes:  { name: "Courgettes", pack: "pack of 2 or 3", aisle: "Fruit & veg", isNew: true },
-  cherrytom:   { name: "Cherry tomatoes", pack: "punnet", aisle: "Fruit & veg", isNew: true },
-  greenbeans:  { name: "Fine green beans", pack: "pack", aisle: "Fruit & veg", isNew: true },
-  caulirice:   { name: "Cauliflower rice (microwave)", pack: "pack for 2", aisle: "Fruit & veg", isNew: true },
-  asparagus:   { name: "Asparagus", pack: "pack", aisle: "Fruit & veg", isNew: true },
-  lemon:       { name: "Lemons", pack: "small pack", aisle: "Fruit & veg", isNew: true },
+  courgettes:  { name: "Courgettes", pack: "pack of 2 or 3", aisle: "Fruit & veg", isNew: true, q: "courgettes" },
+  cherrytom:   { name: "Cherry tomatoes", pack: "punnet", aisle: "Fruit & veg", isNew: true, q: "cherry tomatoes" },
+  greenbeans:  { name: "Fine green beans", pack: "pack", aisle: "Fruit & veg", isNew: true, q: "fine green beans" },
+  caulirice:   { name: "Cauliflower rice (microwave)", pack: "pack for 2", aisle: "Fruit & veg", isNew: true, q: "microwave cauliflower rice" },
+  asparagus:   { name: "Asparagus", pack: "pack", aisle: "Fruit & veg", isNew: true, q: "asparagus" },
+  lemon:       { name: "Lemons", pack: "small pack", aisle: "Fruit & veg", isNew: true, q: "lemons" },
 
   spinach:     { name: "ASDA Baby Spinach", pack: "180g", aisle: "Salad" },
   salad:       { name: "ASDA Baby Leaf Salad", pack: "180g", aisle: "Salad" },
-  slaw:        { name: "Coleslaw (lighter)", pack: "tub", aisle: "Salad", isNew: true },
-  cucumber:    { name: "Cucumber", pack: "1", aisle: "Salad", isNew: true },
-  lettuce:     { name: "Little Gem lettuce", pack: "pack of 2", aisle: "Salad", isNew: true },
+  slaw:        { name: "Coleslaw (lighter)", pack: "tub", aisle: "Salad", isNew: true, q: "lighter coleslaw" },
+  cucumber:    { name: "Cucumber", pack: "1", aisle: "Salad", isNew: true, q: "cucumber" },
+  lettuce:     { name: "Little Gem lettuce", pack: "pack of 2", aisle: "Salad", isNew: true, q: "little gem lettuce" },
 
   cheddar:     { name: "ASDA British Mature Cheddar", pack: "400g", aisle: "Fridge" },
   mozzarella:  { name: "ASDA Grated Mozzarella", pack: "250g", aisle: "Fridge" },
-  halloumi:    { name: "Halloumi", pack: "pack", aisle: "Fridge", isNew: true },
+  halloumi:    { name: "Halloumi", pack: "pack", aisle: "Fridge", isNew: true, q: "halloumi" },
 
   sourcream:   { name: "Old El Paso Soured Cream", pack: "230g", aisle: "Sauces & seasonings" },
   guac:        { name: "Old El Paso Squeezy Chunky Guacamole", pack: "240g", aisle: "Sauces & seasonings" },
-  mexmix:      { name: "Maggi So Juicy Sweet & Spicy Mexican Chicken mix", pack: "38g", aisle: "Sauces & seasonings" },
-  bbqmix:      { name: "Maggi So Juicy BBQ Chicken mix", pack: "41g", aisle: "Sauces & seasonings" },
-  garlicmix:   { name: "Maggi So Juicy Garlic Chicken mix", pack: "30g", aisle: "Sauces & seasonings" },
-  koreanmix:   { name: "Maggi Crispy Korean BBQ Seasoning Mix", pack: "70g", aisle: "Sauces & seasonings" },
+  mexmix:      { name: "Maggi So Juicy Sweet & Spicy Mexican Chicken mix", pack: "38g", aisle: "Sauces & seasonings", q: "Maggi Juicy Sweet & Spicy Mexican Chicken" },
+  bbqmix:      { name: "Maggi So Juicy BBQ Chicken mix", pack: "41g", aisle: "Sauces & seasonings", q: "Maggi Juicy Sweet & Sticky BBQ Chicken" },
+  garlicmix:   { name: "Maggi So Juicy Garlic Chicken mix", pack: "30g", aisle: "Sauces & seasonings", q: "Maggi Juicy Aromatic Garlic Chicken" },
+  koreanmix:   { name: "Maggi Crispy Korean BBQ Seasoning Mix", pack: "70g", aisle: "Sauces & seasonings", q: "Maggi Crispy Korean BBQ Seasoning" },
   butterSauce: { name: "Sharwood's Butter Chicken Mild Curry Sauce", pack: "420g", aisle: "Sauces & seasonings" },
-  thaiSauce:   { name: "Sharwood's Thai Red Curry Sauce", pack: "415g", aisle: "Sauces & seasonings" },
-  tagineSauce: { name: "Al Fez Moroccan Chicken Tagine Sauce", pack: "450g", aisle: "Sauces & seasonings" },
-  pesto:       { name: "Green pesto", pack: "jar", aisle: "Sauces & seasonings", isNew: true },
+  thaiSauce:   { name: "Sharwood's Thai Red Curry Sauce", pack: "415g", aisle: "Sauces & seasonings", q: "Sharwood's Thai Red Curry Cooking Sauce 415g" },
+  tagineSauce: { name: "Al Fez Moroccan Chicken Tagine Sauce", pack: "450g", aisle: "Sauces & seasonings", q: "Al Fez Moroccan Chicken Tagine Sauce 450g" },
+  pesto:       { name: "Green pesto", pack: "jar", aisle: "Sauces & seasonings", isNew: true, q: "green pesto" },
 
   couscous:    { name: "Al Fez Moroccan Spiced Couscous", pack: "200g", aisle: "Rice & couscous" },
   chopTom:     { name: "ASDA Chopped Tomatoes", pack: "4 x 400g", aisle: "Tins & jars" },
   swpfries:    { name: "ASDA Seasoned Sweet Potato Fries", pack: "500g", aisle: "Frozen" },
-  buns:        { name: "ASDA Bakery 4 Brioche Burger Buns", pack: "4", aisle: "Bakery" },
+  buns:        { name: "ASDA Bakery 4 Brioche Burger Buns", pack: "4", aisle: "Bakery", q: "ASDA brioche burger buns" },
 
-  bbCurry:     { name: "Bom Bahia by ASDA curry (Tandoori Butter Chicken or Kashmiri Korma)", pack: "400g", aisle: "Ready meals" },
-  bbRice:      { name: "Bom Bahia by ASDA Royal Pilau Rice", pack: "300g", aisle: "Ready meals" },
-  bbBhaji:     { name: "Bom Bahia by ASDA Onion Bhajis", pack: "200g", aisle: "Ready meals" },
+  bbCurry:     { name: "Bom Bahia by ASDA curry (Tandoori Butter Chicken or Kashmiri Korma)", pack: "400g", aisle: "Ready meals", q: "Bom Bahia chicken" },
+  bbRice:      { name: "Bom Bahia by ASDA Royal Pilau Rice", pack: "300g", aisle: "Ready meals", q: "Bom Bahia Royal Pilau Rice" },
+  bbBhaji:     { name: "Bom Bahia by ASDA Onion Bhajis", pack: "200g", aisle: "Ready meals", q: "Bom Bahia Onion Bhajis" },
 
-  oil:         { name: "Olive or vegetable oil", pack: "", aisle: "Check the cupboard", staple: true },
-  saltpep:     { name: "Salt and pepper", pack: "", aisle: "Check the cupboard", staple: true },
+  oil:         { name: "Olive or vegetable oil", pack: "", aisle: "Check the cupboard", staple: true, q: "olive oil" },
+  saltpep:     { name: "Salt and pepper", pack: "", aisle: "Check the cupboard", staple: true, q: "salt and pepper" },
   garlic:      { name: "COOK by ASDA Easy Garlic", pack: "95g", aisle: "Check the cupboard", staple: true },
   cajun:       { name: "COOK by ASDA Cajun Seasoning", pack: "58g", aisle: "Check the cupboard", staple: true },
-  foil:        { name: "Kitchen foil", pack: "10m", aisle: "Check the cupboard", staple: true }
+  foil:        { name: "Kitchen foil", pack: "10m", aisle: "Check the cupboard", staple: true, q: "ASDA Kitchen Foil" }
 };
 
 // fan: oven temperature in °C for a fan oven. mins: oven time.
@@ -401,3 +404,26 @@ window.REGULARS = [
   "Nappies (size 6+)", "Baby wipes", "Little Dish meals", "Ella's Kitchen pouches",
   "Kiddylicious snacks", "Squash", "Pepsi Max"
 ];
+
+// What the Asda button searches for each usual item (from what you last bought).
+// Anything typed in by hand searches Asda for the words typed.
+window.REGULAR_SEARCH = {
+  "Whole milk 4 pints": "ASDA Whole British Milk 4 pints",
+  "Skimmed milk 4 pints": "ASDA British Milk Skimmed 4 pints",
+  "Bananas": "ASDA 6 Bananas",
+  "Easy peelers": "ASDA Garden Gang Super Easy Peelers",
+  "Eggs (12)": "ASDA 12 Free Range Eggs",
+  "Bread": "Kingsmill So White Medium Sliced 800g",
+  "Bagels": "New York Bakery Co Bagels",
+  "Yorkshire Tea (80)": "Yorkshire Tea 80",
+  "Coffee": "ASDA Italian Style Roasted Ground Coffee",
+  "Cheddar": "ASDA British Cheddar 400g",
+  "Yogurts": "yogurts",
+  "Nappies (size 6+)": "Little Angels Comfort & Protect Nappies Size 6+",
+  "Baby wipes": "Little Angels Sensitive Baby Wipes",
+  "Little Dish meals": "Little Dish",
+  "Ella's Kitchen pouches": "Ella's Kitchen pouch",
+  "Kiddylicious snacks": "Kiddylicious",
+  "Squash": "squash 1.5L",
+  "Pepsi Max": "Pepsi Max No Sugar 24 x 330ml"
+};

@@ -572,11 +572,31 @@
     return m && SHORT[m.id] ? SHORT[m.id] : n;
   }
 
+  // ---------- Asda links ----------
+  // Each item's Asda button opens Asda in a new tab, signed in as whoever is using the phone.
+  // A product with an Asda product number goes straight to that product; otherwise it opens
+  // Asda's search for the exact name and pack size. Nothing is added to the basket automatically.
+  var ASDA = "https://www.asda.com/groceries/";
+  var REGULAR_SEARCH = window.REGULAR_SEARCH || {};
+  function asdaSearch(text) { return ASDA + "search/" + encodeURIComponent(String(text).trim()); }
+  function asdaFor(p) {
+    if (p.asda) return ASDA + "product/" + encodeURIComponent(p.asda);
+    var weight = /\d\s*(g|kg|ml|l)\b/i.test(p.pack || "");
+    return asdaSearch(p.q || (p.name + (weight ? " " + p.pack : "")));
+  }
+  function asdaBtn(href, n, label) {
+    return h("a", { class: "asda", href: href, target: "_blank", rel: "noopener", "aria-label": "Open " + label + " at Asda" + (n > 1 ? ", " + n + " needed" : "") },
+      h("span", { text: "Asda ↗" }),
+      n > 1 ? h("small", { text: "need " + n }) : null
+    );
+  }
+
   function viewShop(main) {
     var list = shoppingList(), ticks = S.doc.ticks;
     var buy = list.filter(function (x) { return !x.p.staple; });
     var done = buy.filter(function (x) { return ticks[x.key]; }).length;
     main.appendChild(h("p", { class: "lede", text: "For " + weekRange(S.doc.week.start) + ". " + done + " of " + buy.length + " ticked. Prices will come from the price book later." }));
+    main.appendChild(h("p", { class: "banner", text: "Tap Asda ↗ on an item to open it at Asda, press Add there, then come back and tick it." }));
 
     AISLES.forEach(function (aisle) {
       var rows = list.filter(function (x) { return x.p.aisle === aisle; });
@@ -594,7 +614,8 @@
             h("button", { class: "tick", type: "button", role: "checkbox", "aria-checked": on ? "true" : "false", onclick: function () { act({ t: "tick", k: x.key, v: !on }); } },
               h("span", { class: "box" }, svg(TICK_SVG)),
               h("span", null, h("span", { class: "t", text: x.p.name }), h("span", { class: "m", text: meta }))
-            ));
+            ),
+            asdaBtn(asdaFor(x.p), x.n, x.p.name));
         }))
       ));
     });
@@ -615,6 +636,7 @@
         return h("li", { class: "item" + (x.done ? " done" : "") },
           h("button", { class: "tick", type: "button", role: "checkbox", "aria-checked": x.done ? "true" : "false", onclick: function () { act({ t: "tickx", id: x.id, v: !x.done }); } },
             h("span", { class: "box" }, svg(TICK_SVG)), h("span", null, h("span", { class: "t", text: x.text }))),
+          asdaBtn(asdaSearch(REGULAR_SEARCH[x.text] || x.text), 0, x.text),
           h("button", { class: "x", type: "button", "aria-label": "Remove " + x.text, text: "×", onclick: function () { act({ t: "delx", id: x.id }); } })
         );
       })));

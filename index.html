@@ -237,6 +237,14 @@ h2 { font-size: 21px; margin: 22px 0 10px; font-weight: 750; font-variation-sett
 .item .x {
   border: 0; background: none; width: 56px; flex: none; color: var(--muted); font-size: 26px;
 }
+.item .asda {
+  flex: none; width: 78px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-left: 1px solid var(--line); color: var(--herb); text-decoration: none;
+  font-size: 16px; font-weight: 750; line-height: 1.15; text-align: center;
+}
+.item .asda small { display: block; font-size: 13px; font-weight: 650; color: var(--muted); margin-top: 3px; }
+.item .asda:active { background: var(--herb-soft); }
+.item.done .asda { opacity: 0.45; }
 .addrow { display: flex; gap: 8px; margin: 0 0 12px; }
 .addrow input {
   flex: 1; min-height: 54px; border-radius: var(--radius-md); border: 1px solid var(--line);
@@ -347,7 +355,7 @@ textarea.fbinput { resize: vertical; line-height: 1.4; }
   </div>
 </nav>
 
-<script src="meals.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="meals.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
