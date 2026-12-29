@@ -59,6 +59,18 @@
   var GAS = { 160: 3, 170: 3, 180: 4, 190: 5, 200: 6, 210: 6, 220: 7, 230: 8 };
   function ovenAlt(fan) { var c = fan + 20; return c + "°C without fan, gas " + (GAS[c] || "?"); }
 
+  // ---------- nutrition (worked out in meals.js, per portion) ----------
+  function kcalLine(m) { return m && m.kcal ? m.kcal + " kcal, " + m.prot + " g protein" : ""; }
+  function nutritionPanel(m) {
+    if (!m.kcal) return h("p", { class: "note", text: "Nutrition: not known yet for this meal." });
+    return h("section", { class: "nutri", "aria-label": "Nutrition per portion" },
+      h("div", { class: "nrow" }, [[m.kcal, "kcal"], [m.prot + " g", "protein"], [m.carb + " g", "carbs"], [m.fat + " g", "fat"]].map(function (x) {
+        return h("div", null, h("b", { text: String(x[0]) }), h("span", { text: x[1] }));
+      })),
+      h("p", { text: "Per portion (half the recipe)" + (m.est ? ". Partly estimated." : ".") })
+    );
+  }
+
   // ---------- weekly suggestion ----------
   function usesThighs(m) { return m.items.some(function (i) { return i[0] === "thighs"; }); }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -386,6 +398,8 @@
     if (meal.treat) main.appendChild(h("span", { class: "tag", text: "Treat night" }));
     if (meal.source === "new") main.appendChild(h("span", { class: "tag", text: "New idea" }));
 
+    main.appendChild(nutritionPanel(meal));
+
     // Oven panel with the timer dial
     var t = getTimer();
     var mine = t && t.mealId === meal.id && t.date === date;
@@ -492,7 +506,7 @@
       var m = MEAL[S.doc.week.days[i]];
       ul.appendChild(h("li", null, h("button", { class: "dayrow" + (d === today ? " today" : ""), type: "button", onclick: function () { swapSheet(i); } },
         h("div", { class: "date" }, h("span", { text: fmt(d, { weekday: "short" }) }), h("b", { text: fmt(d, { day: "numeric" }) })),
-        h("div", { class: "what" }, h("strong", { text: m ? m.name : "Not chosen" }), h("span", { text: m ? (d === today ? "Tonight. " : "") + m.fan + "°C fan, " + m.mins + " min" : "" })),
+        h("div", { class: "what" }, h("strong", { text: m ? m.name : "Not chosen" }), h("span", { text: m ? (d === today ? "Tonight. " : "") + m.fan + "°C fan, " + m.mins + " min" : "" }), kcalLine(m) ? h("span", { class: "kc", text: kcalLine(m) }) : null),
         h("span", { class: "swap", text: "Swap" })
       )));
     });
@@ -518,7 +532,7 @@
             if (m.id === current) return;
             act({ t: "swap", start: S.doc.week.start, i: i, meal: m.id });
             toast(dayName(date) + " is now " + m.name);
-          } }, h("strong", { text: m.name }), h("span", { text: m.fan + "°C fan, " + m.mins + " min" + (m.treat ? ". Treat night" : "") + (count && m.id !== current ? ". Already on " + count + " day this week" : "") })));
+          } }, h("strong", { text: m.name }), h("span", { text: m.fan + "°C fan, " + m.mins + " min" + (m.treat ? ". Treat night" : "") + (count && m.id !== current ? ". Already on " + count + " day this week" : "") }), kcalLine(m) ? h("span", { class: "kc", text: kcalLine(m) }) : null));
         });
       });
       w.appendChild(h("button", { class: "btn quiet", type: "button", text: "Cancel", onclick: closeSheet, style: "margin-top:8px" }));
@@ -726,6 +740,17 @@
       main.appendChild(h("p", { class: "lede", text: S.sync === "offline" ? "You're offline. Your plan will load when you're back online." : "Couldn't load the plan. It will try again in a few seconds." }));
     });
   }
+  // When the page is opened or returned to, check whether a newer version has been published and load it.
+  function checkVersion() {
+    var me = document.querySelector('script[src^="app.js?v="]'), now = me && +me.getAttribute("src").split("v=")[1];
+    if (!now || document.hidden) return;
+    fetch("index.html?c=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+      var m = /app\.js\?v=(\d+)/.exec(t), a = document.activeElement;
+      if (!m || +m[1] <= now || getTimer() || S.pending.length || S.saving || document.querySelector(".sheet") || (a && /^(INPUT|TEXTAREA)$/.test(a.tagName))) return;
+      try { if (sessionStorage.getItem("mp_ver") === m[1]) return; sessionStorage.setItem("mp_ver", m[1]); } catch (e) { return; }
+      hardReload();
+    }).catch(function () {});
+  }
   // Wake the sound up on any tap while a timer runs (needed after the page reloads).
   document.addEventListener("click", function () { if (getTimer()) ensureAudio(); }, true);
 
@@ -739,8 +764,9 @@
   });
   $("sync").addEventListener("click", settingsSheet);
   $("tb-open").addEventListener("click", function () { var t = getTimer(); if (!t) return; S.tab = "tonight"; S.viewDate = t.date; render(); window.scrollTo(0, 0); });
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) { poll(); tickTimer(); if (getTimer()) keepAwake(true); } });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { poll(); checkVersion(); tickTimer(); if (getTimer()) keepAwake(true); } });
   document.addEventListener("focusout", function () { setTimeout(function () { if (S.dirty) softRender(); }, 50); });
   setInterval(poll, POLL_MS);
   start();
+  checkVersion();
 })();
